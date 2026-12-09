@@ -1,0 +1,6 @@
+fastapi
+uvicorn[standard]
+pymssql
+python-dotenv
+passlib[bcrypt]
+pyjwt
