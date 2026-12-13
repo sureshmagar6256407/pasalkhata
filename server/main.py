@@ -1,6 +1,6 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
-
+from routers import auth
 app = FastAPI(title="PasalKhata API")
 
 app.add_middleware(
@@ -15,3 +15,10 @@ app.add_middleware(
 @app.get("/api/health")
 def health_check():
     return {"status": "ok", "app": "PasalKhata"}
+
+app.include_router( 
+    auth.router
+)
+@app.get("/")
+def root () : 
+    return {"message": "PasalKhata backend is running"}
