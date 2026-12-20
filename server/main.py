@@ -1,6 +1,6 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
-from routers import auth
+from .routers import auth, customers
 app = FastAPI(title="PasalKhata API")
 
 app.add_middleware(
@@ -18,6 +18,9 @@ def health_check():
 
 app.include_router( 
     auth.router
+) 
+app.include_router ( 
+    customers.router
 )
 @app.get("/")
 def root () : 

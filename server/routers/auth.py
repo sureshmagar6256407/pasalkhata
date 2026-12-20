@@ -1,7 +1,7 @@
 from fastapi import APIRouter, HTTPException, status
-from database import get_db_connection
-from schemas import UserRegister, UserLogin
-from auth import hash_password, verify_password, create_access_token
+from ..database import get_db_connection
+from ..schemas import UserRegister, UserLogin
+from ..auth import hash_password, verify_password, create_access_token
 
 router = APIRouter(prefix="/auth", tags=["Authentication"])
 
@@ -49,7 +49,14 @@ def login_user(user: UserLogin):
         )
         db_user = cursor.fetchone()
         
-        if not db_user or not verify_password(user.password, db_user["password_hash"]):
+        if not db_user:
+            raise HTTPException(
+                status_code=status.HTTP_401_UNAUTHORIZED,
+                detail="Invalid email or password"
+            )
+
+        hashed_password = db_user.get("password_hash")
+        if not isinstance(hashed_password, str) or not verify_password(user.password, hashed_password):
             raise HTTPException(
                 status_code=status.HTTP_401_UNAUTHORIZED,
                 detail="Invalid email or password"

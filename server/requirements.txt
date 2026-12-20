@@ -3,4 +3,4 @@ uvicorn[standard]
 pymssql
 python-dotenv
 passlib[bcrypt]
-pyjwt
+python-jose[cryptography]

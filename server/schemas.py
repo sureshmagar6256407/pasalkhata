@@ -1,4 +1,7 @@
 from pydantic import BaseModel, EmailStr, field_validator
+import re
+from typing import Optional
+
 
 class UserRegister(BaseModel):
     shop_name: str
@@ -29,3 +32,68 @@ class UserLogin(BaseModel):
         if not v.strip():
             raise ValueError("Password cannot be empty")
         return v
+
+
+
+class CustomerCreate(BaseModel):
+    name: str
+    phone: str
+    address: Optional[str] = None
+
+    @field_validator("name")
+    @classmethod
+    def validate_name(cls, v: str) -> str:
+        cleaned = v.strip()
+        if not cleaned:
+            raise ValueError("Customer name cannot be empty")
+        return cleaned
+
+    @field_validator("phone")
+    @classmethod
+    def validate_phone(cls, v: str) -> str:
+        cleaned = v.strip()
+        if not re.fullmatch(r"[0-9+\-\s]{7,20}", cleaned):
+            raise ValueError("Invalid phone number")
+        return cleaned
+
+    @field_validator("address")
+    @classmethod
+    def validate_address(cls, v: Optional[str]) -> Optional[str]:
+        if v is None:
+            return None
+        cleaned = v.strip()
+        return cleaned if cleaned else None
+
+
+class CustomerUpdate(BaseModel):
+    name: Optional[str] = None
+    phone: Optional[str] = None
+    address: Optional[str] = None
+
+    @field_validator("name")
+    @classmethod
+    def validate_name(cls, v: Optional[str]) -> Optional[str]:
+        if v is None:
+            return None
+        cleaned = v.strip()
+        if not cleaned:
+            raise ValueError("Customer name cannot be empty")
+        return cleaned
+
+    @field_validator("phone")
+    @classmethod
+    def validate_phone(cls, v: Optional[str]) -> Optional[str]:
+        if v is None:
+            return None
+        cleaned = v.strip()
+        if not re.fullmatch(r"[0-9+\-\s]{7,20}", cleaned):
+            raise ValueError("Invalid phone number")
+        return cleaned
+
+    @field_validator("address")
+    @classmethod
+    def validate_address(cls, v: Optional[str]) -> Optional[str]:
+        if v is None:
+            return None
+        cleaned = v.strip()
+        return cleaned if cleaned else None

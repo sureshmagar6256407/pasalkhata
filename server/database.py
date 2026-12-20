@@ -16,13 +16,13 @@ def get_db_connection():
     password = os.getenv("DB_PASSWORD")
 
     # Validate that all required credentials exist in the .env file
-    if not all([server, database, user, password]):
+    if not server or not database or not user or not password:
         raise ValueError("Missing required database credentials in the .env file.")
 
     try:
         conn = pymssql.connect(
             server=server,
-            port=int(port),
+            port=port,
             user=user,
             password=password,
             database=database  ,
