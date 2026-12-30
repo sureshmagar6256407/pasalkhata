@@ -1,21 +1,22 @@
 import os
+from pathlib import Path
 import pymssql
 from dotenv import load_dotenv
 
-# Load environment variables from the .env file
-load_dotenv()
+# Always load .env from the same folder as database.py (server/.env)
+env_path = Path(__file__).resolve().parent / ".env"
+load_dotenv(dotenv_path=env_path)
 
 def get_db_connection():
     """
-    Establishes and returns a connection to the Docker MSSQL 'pasalkhata' database.
+    Establishes and returns a connection to the Docker MSSQL database.
     """
     server = os.getenv("DB_SERVER")
-    port = os.getenv("DB_PORT", "1433")
-    database = os.getenv("DB_NAME", "pasalkhata")
+    port = int(os.getenv("DB_PORT") or 1433)
+    database = os.getenv("DB_NAME")
     user = os.getenv("DB_USER")
     password = os.getenv("DB_PASSWORD")
 
-    # Validate that all required credentials exist in the .env file
     if not server or not database or not user or not password:
         raise ValueError("Missing required database credentials in the .env file.")
 
@@ -25,11 +26,10 @@ def get_db_connection():
             port=port,
             user=user,
             password=password,
-            database=database  ,
-            as_dict= True
+            database=database,
+            as_dict=True
         )
         return conn
     except pymssql.Error as e:
         print(f"Database Connection Error: {e}")
         raise Exception("Failed to connect to the MSSQL database. Please check the server and credentials.")
-

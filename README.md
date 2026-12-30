@@ -24,3 +24,11 @@ PasalKhata/
 ├── client/          # React + Tailwind CSS frontend
 ├── server/          # Python FastAPI backend
 └── README.md        # Project documentation and setup guide
+```
+
+## Run the backend
+From the project root:
+
+```bash
+python3 -m pip install -r server/requirements.txt
+python3 -m uvicorn server.main:app --reload

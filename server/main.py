@@ -1,6 +1,6 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
-from .routers import auth, customers
+from .routers import auth, customers ,transactions 
 app = FastAPI(title="PasalKhata API")
 
 app.add_middleware(
@@ -20,7 +20,10 @@ app.include_router(
     auth.router
 ) 
 app.include_router ( 
-    customers.router
+    customers.router  
+) 
+app.include_router(
+    transactions.router
 )
 @app.get("/")
 def root () : 

@@ -21,7 +21,7 @@ def register_user(user: UserRegister):
         
         hashed_pw = hash_password(user.password)
         cursor.execute(
-            "INSERT INTO users (shop_name, email, password_hash) VALUES (%s, %s, %s)",
+            "INSERT INTO users (shop_name, email, password_hash)OUTPUT INSERTED.* VALUES (%s, %s, %s)",
             (user.shop_name, user.email, hashed_pw)
         )
         conn.commit()

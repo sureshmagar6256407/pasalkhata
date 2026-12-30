@@ -2,6 +2,10 @@ from pydantic import BaseModel, EmailStr, field_validator
 import re
 from typing import Optional
 
+from datetime import date
+from typing import Literal, Optional
+from pydantic import BaseModel, EmailStr, Field, field_validator
+
 
 class UserRegister(BaseModel):
     shop_name: str
@@ -32,6 +36,10 @@ class UserLogin(BaseModel):
         if not v.strip():
             raise ValueError("Password cannot be empty")
         return v
+
+
+
+
 
 
 
@@ -93,6 +101,37 @@ class CustomerUpdate(BaseModel):
     @field_validator("address")
     @classmethod
     def validate_address(cls, v: Optional[str]) -> Optional[str]:
+        if v is None:
+            return None
+        cleaned = v.strip()
+        return cleaned if cleaned else None
+
+
+class TransactionCreate(BaseModel):
+    customer_id: int
+    type: Literal["udharo", "payment"]
+    amount: float = Field(gt=0)
+    note: Optional[str] = None
+    txn_date: Optional[date] = None
+
+    @field_validator("note")
+    @classmethod
+    def validate_note(cls, v: Optional[str]) -> Optional[str]:
+        if v is None:
+            return None
+        cleaned = v.strip()
+        return cleaned if cleaned else None
+
+
+class TransactionUpdate(BaseModel):
+    type: Optional[Literal["udharo", "payment"]] = None
+    amount: Optional[float] = Field(default=None, gt=0)
+    note: Optional[str] = None
+    txn_date: Optional[date] = None
+
+    @field_validator("note")
+    @classmethod
+    def validate_note(cls, v: Optional[str]) -> Optional[str]:
         if v is None:
             return None
         cleaned = v.strip()
